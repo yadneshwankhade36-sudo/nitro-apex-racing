@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>NITRO APEX // Underground Street Racing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Studio Top Bar -->
+    <header id="top-bar">
+      <div class="brand">
+        <div class="brand-mark">NA</div>
+        <div class="brand-text">
+          <span class="brand-sub">STREET DIVISION</span>
+          <h1>NITRO APEX</h1>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="stat-chip">
+          <span class="chip-k">BANK</span>
+          <strong id="hud-cash">$1,200</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="chip-k">NET</span>
+          <strong id="net-status" class="status-text">OFFLINE</strong>
+        </div>
+        <button class="btn-icon" id="btn-sound" title="Toggle Audio">AUDIO ON</button>
+      </div>
+    </header>
+
+    <!-- Homepage Showroom UI (AAA Racing Studio Layout) -->
+    <main id="menu-overlay">
+      <div class="home-left">
+        <p class="home-kicker">UNDERGROUND STREET SERIES</p>
+        <h2 class="home-title" id="home-car-title">APEX GT-R</h2>
+        <p class="home-spec" id="home-car-spec">STREET CLASS · TOP SPEED 233 KM/H</p>
+        <div class="home-location-pill">
+          <span class="loc-label">ACTIVE CIRCUIT</span>
+          <strong id="home-map-label">BAYVIEW HIGHWAY // MIDNIGHT</strong>
+        </div>
+      </div>
+
+      <nav class="home-dock">
+        <button class="dock-btn dock-primary" id="btn-solo-race">
+          <span class="dock-tag">01</span>
+          <div>
+            <strong>START RACE</strong>
+            <small>3-Lap Street Circuit vs Rivals</small>
+          </div>
+        </button>
+        <button class="dock-btn" id="btn-open-multi">
+          <span class="dock-tag">02</span>
+          <div>
+            <strong>MULTIPLAYER</strong>
+            <small>Live WebSocket Lobby &amp; Rooms</small>
+          </div>
+        </button>
+        <button class="dock-btn" id="btn-open-garage">
+          <span class="dock-tag">03</span>
+          <div>
+            <strong>GARAGE</strong>
+            <small>Change Vehicle, Paint &amp; Tuning</small>
+          </div>
+        </button>
+        <button class="dock-btn" id="btn-open-maps">
+          <span class="dock-tag">04</span>
+          <div>
+            <strong>MAPS &amp; PLACES</strong>
+            <small>Switch Circuit &amp; Time of Day</small>
+          </div>
+        </button>
+        <button class="dock-btn" id="btn-open-leaderboard">
+          <span class="dock-tag">05</span>
+          <div>
+            <strong>STANDINGS</strong>
+            <small>Global Track Records</small>
+          </div>
+        </button>
+      </nav>
+    </main>
+
+    <!-- In-Race Motorsport HUD -->
+    <div id="race-hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="telemetry-box">
+          <span class="t-label">POS</span>
+          <div class="t-val"><span id="hud-pos">1</span><small>/4</small></div>
+        </div>
+        <div class="telemetry-box">
+          <span class="t-label">LAP</span>
+          <div class="t-val"><span id="hud-lap">1</span><small>/3</small></div>
+        </div>
+        <div class="telemetry-box">
+          <span class="t-label">TIME</span>
+          <div class="t-val mono" id="hud-time">00:00.0</div>
+        </div>
+        <div class="telemetry-box" id="drift-box">
+          <span class="t-label">DRIFT PTS</span>
+          <div class="t-val amber" id="hud-drift">0</div>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <canvas id="minimap" width="144" height="144"></canvas>
+        <button class="btn-abort" id="btn-quit-race">EXIT RACE</button>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="nitro-gauge">
+          <div class="nitro-head">
+            <span>N2O PRESSURE</span>
+            <span id="hud-nitro-pct">100%</span>
+          </div>
+          <div class="nitro-track">
+            <div class="nitro-fill" id="hud-nitro-fill"></div>
+          </div>
+        </div>
+        <div class="tach-card">
+          <canvas id="tachometer" width="170" height="108"></canvas>
+          <div class="tach-readout">
+            <span id="hud-speed">0</span>
+            <small>KM/H</small>
+            <em id="hud-gear">N</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls">
+        <div class="touch-left">
+          <button class="touch-btn steer-btn" data-ctrl="left">LEFT</button>
+          <button class="touch-btn steer-btn" data-ctrl="right">RIGHT</button>
+        </div>
+        <div class="touch-right">
+          <button class="touch-btn nitro-btn" data-ctrl="nitro">N2O</button>
+          <button class="touch-btn drift-btn" data-ctrl="drift">HANDBRAKE</button>
+          <button class="touch-btn brake-btn" data-ctrl="brake">BRAKE</button>
+          <button class="touch-btn gas-btn" data-ctrl="gas">THROTTLE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div id="countdown-overlay" class="hidden">
+      <div id="countdown-text">3</div>
+    </div>
+
+    <!-- Garage / Vehicles Modal -->
+    <div id="garage-overlay" class="modal-backdrop hidden">
+      <div class="studio-modal">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker">VEHICLE BAY</span>
+            <h3>GARAGE &amp; PERFORMANCE TUNING</h3>
+          </div>
+          <button class="btn-close" data-close="garage-overlay">CLOSE</button>
+        </div>
+        <div class="garage-layout">
+          <div class="garage-col">
+            <h4>VEHICLES</h4>
+            <div id="car-list" class="list-stack"></div>
+            <div class="color-pickers">
+              <label>METALLIC PAINT <input type="color" id="pick-body-color" value="#1e293b" /></label>
+              <label>ACCENT / UNDERBODY <input type="color" id="pick-neon-color" value="#f59e0b" /></label>
+            </div>
+          </div>
+          <div class="garage-col">
+            <h4>DRIVETRAIN &amp; CHASSIS</h4>
+            <div id="upgrade-list" class="list-stack"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Maps / Places Modal -->
+    <div id="maps-overlay" class="modal-backdrop hidden">
+      <div class="studio-modal">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker">WORLD SELECT</span>
+            <h3>MAPS &amp; RACING LOCATIONS</h3>
+          </div>
+          <button class="btn-close" data-close="maps-overlay">CLOSE</button>
+        </div>
+        <div id="map-list" class="map-grid"></div>
+      </div>
+    </div>
+
+    <!-- Multiplayer Modal -->
+    <div id="multi-overlay" class="modal-backdrop hidden">
+      <div class="studio-modal">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker">ONLINE NETWORK</span>
+            <h3>MULTIPLAYER LOBBY</h3>
+          </div>
+          <button class="btn-close" data-close="multi-overlay">CLOSE</button>
+        </div>
+        <div class="multi-config">
+          <label>
+            DRIVER HANDLE
+            <input type="text" id="input-driver-name" maxlength="18" placeholder="StreetRacer" />
+          </label>
+          <label>
+            SERVER ADDRESS
+            <input type="text" id="input-server-url" placeholder="http://localhost:3000" />
+          </label>
+          <button class="btn-action" id="btn-connect-server">CONNECT</button>
+        </div>
+
+        <div class="room-actions">
+          <button class="btn-action primary" id="btn-quick-room">PUBLIC MATCH</button>
+          <button class="btn-action" id="btn-create-room">CREATE ROOM</button>
+          <div class="join-code-wrap">
+            <input type="text" id="input-room-code" maxlength="8" placeholder="CODE" />
+            <button class="btn-action" id="btn-join-code">JOIN</button>
+          </div>
+        </div>
+
+        <div id="room-lobby-box" class="room-lobby hidden">
+          <div class="room-banner">
+            <div>ROOM <strong id="lobby-room-code" class="amber">----</strong> · <span id="lobby-map-name">BAYVIEW HIGHWAY</span></div>
+            <div id="lobby-status">WAITING</div>
+          </div>
+          <div id="lobby-players" class="list-stack"></div>
+          <div class="lobby-btns">
+            <button class="btn-action" id="btn-ready-toggle">READY</button>
+            <button class="btn-action primary" id="btn-start-multi-race">LAUNCH RACE</button>
+            <button class="btn-abort" id="btn-leave-room">LEAVE</button>
+          </div>
+        </div>
+        <p id="multi-msg" class="status-msg"></p>
+      </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-overlay" class="modal-backdrop hidden">
+      <div class="studio-modal">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker">TIMING TOWER</span>
+            <h3>STREET LEADERBOARD</h3>
+          </div>
+          <button class="btn-close" data-close="leaderboard-overlay">CLOSE</button>
+        </div>
+        <div id="leaderboard-table" class="list-stack"></div>
+      </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-overlay" class="modal-backdrop hidden">
+      <div class="studio-modal">
+        <div class="modal-header">
+          <div>
+            <span class="modal-kicker">SESSION COMPLETE</span>
+            <h3 id="results-title">FINISH</h3>
+          </div>
+        </div>
+        <div id="results-summary" class="results-summary"></div>
+        <div id="results-standings" class="list-stack"></div>
+        <div class="results-actions">
+          <button class="btn-action primary" id="btn-race-again">REMATCH</button>
+          <button class="btn-action" id="btn-results-menu">RETURN TO HOMEPAGE</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

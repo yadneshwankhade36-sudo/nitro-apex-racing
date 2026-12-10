@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: nitro-apex-racing-server
+    runtime: node
+    plan: free
+    buildCommand: pnpm install && pnpm build:web
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health

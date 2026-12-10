@@ -1,0 +1,90 @@
+import * as THREE from 'three';
+
+export const MAP_CATALOG = [
+  {
+    id: 'bayview',
+    name: 'Bayview Highway',
+    timeLabel: 'MIDNIGHT // WET ASPHALT',
+    description:
+      'High-speed coastal expressway with sodium streetlamps, concrete Jersey barriers, and downtown towers.',
+    skyColor: 0x090c12,
+    fogColor: 0x0c1018,
+    fogDensity: 0.0036,
+    asphaltBase: '#14171d',
+    lampColor: 0xfde68a,
+    barrierStyle: 'concrete',
+    waypoints: [
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0, 140),
+      new THREE.Vector3(70, 0, 265),
+      new THREE.Vector3(210, 0, 315),
+      new THREE.Vector3(355, 0, 250),
+      new THREE.Vector3(410, 0, 115),
+      new THREE.Vector3(345, 0, -25),
+      new THREE.Vector3(240, 0, -85),
+      new THREE.Vector3(175, 0, -195),
+      new THREE.Vector3(65, 0, -265),
+      new THREE.Vector3(-85, 0, -225),
+      new THREE.Vector3(-125, 0, -105),
+      new THREE.Vector3(-45, 0, -45),
+    ],
+  },
+  {
+    id: 'redrock',
+    name: 'Redrock Canyon Pass',
+    timeLabel: 'GOLDEN DUSK // MOUNTAIN ROAD',
+    description:
+      'Sweeping desert canyon hairpins lined with galvanized steel guardrails under a warm sunset sky.',
+    skyColor: 0x241a16,
+    fogColor: 0x33221c,
+    fogDensity: 0.0031,
+    asphaltBase: '#1b1918',
+    lampColor: 0xfed7aa,
+    barrierStyle: 'guardrail',
+    waypoints: [
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(10, 0, 155),
+      new THREE.Vector3(120, 0, 250),
+      new THREE.Vector3(260, 0, 220),
+      new THREE.Vector3(365, 0, 110),
+      new THREE.Vector3(310, 0, -35),
+      new THREE.Vector3(180, 0, -65),
+      new THREE.Vector3(145, 0, -195),
+      new THREE.Vector3(25, 0, -275),
+      new THREE.Vector3(-115, 0, -210),
+      new THREE.Vector3(-155, 0, -80),
+      new THREE.Vector3(-70, 0, -40),
+    ],
+  },
+  {
+    id: 'harbor',
+    name: 'Harbor Industrial Docks',
+    timeLabel: 'RAINY NIGHT // PORT DISTRICT',
+    description:
+      'Tight technical port circuit weaving past floodlit cargo containers, gantry cranes, and slick tarmac.',
+    skyColor: 0x080c11,
+    fogColor: 0x0b1117,
+    fogDensity: 0.004,
+    asphaltBase: '#11151a',
+    lampColor: 0xe2e8f0,
+    barrierStyle: 'container',
+    waypoints: [
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0, 125),
+      new THREE.Vector3(95, 0, 195),
+      new THREE.Vector3(235, 0, 195),
+      new THREE.Vector3(315, 0, 115),
+      new THREE.Vector3(295, 0, -10),
+      new THREE.Vector3(190, 0, -40),
+      new THREE.Vector3(185, 0, -165),
+      new THREE.Vector3(90, 0, -245),
+      new THREE.Vector3(-55, 0, -225),
+      new THREE.Vector3(-105, 0, -120),
+      new THREE.Vector3(-45, 0, -45),
+    ],
+  },
+];
+
+export function getMapDefinition(mapId) {
+  return MAP_CATALOG.find((m) => m.id === mapId) || MAP_CATALOG[0];
+}

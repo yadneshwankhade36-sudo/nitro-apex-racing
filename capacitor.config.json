@@ -1,0 +1,13 @@
+{
+  "appId": "com.nitroapex.racing",
+  "appName": "Nitro Apex 3D",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#05070e"
+  }
+}

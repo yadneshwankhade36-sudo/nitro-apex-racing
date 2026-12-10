@@ -1,0 +1,22 @@
+{
+  "name": "nitro-apex-racing",
+  "version": "1.0.0",
+  "description": "Full-stack 3D Need-for-Speed-style real-time multiplayer street racing game for web and Android (Capacitor + GitHub Actions APK)",
+  "type": "module",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "start": "node server/index.mjs",
+    "dev": "node scripts/build-web.mjs && node server/index.mjs",
+    "cap:prepare": "node scripts/build-web.mjs && npx cap sync android && node scripts/configure-android.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "three": "^0.170.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "esbuild": "^0.24.0"
+  }
+}
